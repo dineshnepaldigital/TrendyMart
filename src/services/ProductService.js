@@ -1,27 +1,31 @@
-import {httpClient} from "./httpClient";
-import {HttpService } from "./HttpService";
+import { httpClient } from "./httpClient";
+import { HttpService } from "./HttpService";
 
-export class ProductsService extends HttpService{
-   constructor(){
+export class ProductsService extends HttpService {
+  constructor() {
     super(httpClient)
-   }
+  }
 
-   async getProducts(filters={}){
+  async getProducts(filters = {}) {
 
-          let url = '/products';
-          if(filters.category){
-            url+= `/category/${filters.category}`;
-          }
-          if(filters.sort){
-            url+= `?sort=${filters.sort}`
-          }
-          
-          return this.get(url);
-   }
+    let url = '/products';
+    if (filters.category) {
+      url += `/category/${filters.category}`;
+    }
+    if (filters.sort) {
+      url += `?sort=${filters.sort}`
+    }
 
-   async getCategories(){
-         return this.get('/products/categories')
-   }
+    return this.get(url);
+  }
+
+  async getCategories() {
+    return this.get('/products/categories')
+  }
+
+  async getProduct(id){
+    return this.get(`/products/${id}`);
+  }
 }
 
-export const productsService= new ProductsService();
+export const productsService = new ProductsService();

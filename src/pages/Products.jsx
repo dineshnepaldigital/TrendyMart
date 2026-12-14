@@ -1,7 +1,7 @@
-import ProductGrid from "./ProductGrid";
+import ProductGrid from "../components/ProductGrid";
 //import axios from 'axios';
 //import { useQuery } from "@tanstack/react-query";
-import Filters from "./Filters";
+import Filters from "../components/Filters";
 import { useState } from "react";
 import { productsService } from "../services/ProductService";
 import { useProducts } from "../hooks/useProducts"
