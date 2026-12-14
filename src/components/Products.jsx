@@ -1,10 +1,10 @@
 import ProductGrid from "./ProductGrid";
 //import axios from 'axios';
-import { useQuery } from "@tanstack/react-query";
+//import { useQuery } from "@tanstack/react-query";
 import Filters from "./Filters";
 import { useState } from "react";
 import { productsService } from "../services/ProductService";
-
+import { useProducts } from "../hooks/useProducts"
 
 
 // const fetchProducts = async( { queryKey} )=>{
@@ -37,12 +37,13 @@ export default function Products() {
        sort: 'asc'
    })
 
-    const {data, error, isLoading} = useQuery({
-        queryKey: ['products', filters],
-        queryFn: () => productsService.getProducts(filters),
-        // queryFn: fetchProducts
-    });
+    // const {data, error, isLoading} = useQuery({
+    //     queryKey: ['products', filters],
+    //     queryFn: () => productsService.getProducts(filters),
+    //     // queryFn: fetchProducts
+    // });
     
+    const {data, error, isLoading} = useProducts(filters)
 
     // 1. no use of use hook
     //const products = use(productsPromise);
@@ -68,9 +69,7 @@ export default function Products() {
 
     // if (loading) return <div>Loading Products...</div>
 
-    if (isLoading) {
-        return <div>Loading products...</div>;
-    }
+    //if (isLoading) return <div>Loading products...</div>;
 
     if (error) {
         return <div>{error.message}</div>;
@@ -80,7 +79,7 @@ export default function Products() {
         <main className='grow flex bg-gray-100'>
 
         <Filters filters= {filters} onFilter={setFilters}/>
-        <ProductGrid products={data} />     
+        <ProductGrid products={data} loading={isLoading}/>     
         
         </main>
     )

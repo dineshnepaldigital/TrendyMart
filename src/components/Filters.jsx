@@ -1,7 +1,9 @@
 //import axios from 'axios';
 import { useQuery } from "@tanstack/react-query";
 import PropTypes from 'prop-types';
-import { productsService } from "../services/ProductService"
+import { productsService } from "../services/ProductService";
+import { useCategories } from "../hooks/useCategories";
+
 // const fetchCategories = async () => {
 //     try {
 //         const { data } = await axios.get('https://fakestoreapi.com/products/categories');
@@ -12,15 +14,40 @@ import { productsService } from "../services/ProductService"
 //     }
 // }
 
+function SkeletonFilters() {
+    return (
+        <aside className='w-1/4 p-4 bg-white mb-4 animated-pulse'>
+
+            <div className="mb-4">
+                <div className="h-4 bg-gray-200 w-1/3 mb-4 rounded" />
+                <div className="h-10 bg-gray-200 rounded-md" />
+            </div>
+
+            <div className="mb-4">
+              <div className="h-4 bg-gray-200 w-1/3 mb-4 rounded" />
+              <div className="flex flex-wrap gap-2">
+                {[...Array(4)].map((_,i)=>{
+                    <div key={i} className="h-8 bg-gray-200 w-20 rounded-full"/>
+                })}
+
+              </div>
+            </div>
+
+        </aside>
+    )
+}
+
 export default function Filters({ filters, onFilter }) {
 
-    const { data, error, isLoading } = useQuery({
-        queryKey: ['categories'],
-        queryFn: ()=> productsService.getCategories()
-        //queryFn: fetchCategories
-    });
+    // const { data, error, isLoading } = useQuery({
+    //     queryKey: ['categories'],
+    //     queryFn: ()=> productsService.getCategories()
+    //     //queryFn: fetchCategories
+    // });
 
-    if (isLoading) return <div>Loading categories...</div>;
+    const { data, error, isLoading } = useCategories()
+
+    if (isLoading) return <SkeletonFilters />;
     if (error) return <div>{error.message}</div>;
 
 
@@ -29,9 +56,9 @@ export default function Filters({ filters, onFilter }) {
 
             <div className='mb-4'>
                 <h3 className='text-lg font-semibold mb-4'> Sort By</h3>
-                <select 
-                 onChange={(e)=> onFilter((prev)=>({...prev, sort: e.target.value}))}
-                className='w-full p-2 border rounded-md'>
+                <select
+                    onChange={(e) => onFilter((prev) => ({ ...prev, sort: e.target.value }))}
+                    className='w-full p-2 border rounded-md'>
                     <option value='asc'>Ascending</option>
                     <option value='desc'>Descending</option>
                 </select>
@@ -43,10 +70,10 @@ export default function Filters({ filters, onFilter }) {
                 <div className='flex flex-wrap gap-2'>
 
                     <button
-                        onClick={() => onFilter((prev)=>({...prev, category: '' }))}
+                        onClick={() => onFilter((prev) => ({ ...prev, category: '' }))}
                         className={`px-3 py-1 rounded-full capitalize ${filters.category === ''
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-gray-200 hover:bg-gray-300'
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-gray-200 hover:bg-gray-300'
                             }`}
                     >
                         All products
@@ -56,10 +83,10 @@ export default function Filters({ filters, onFilter }) {
                         data.map((category) => (
                             <button
                                 key={category}
-                                onClick={() => onFilter((prev)=>({...prev,  category:category }))}
+                                onClick={() => onFilter((prev) => ({ ...prev, category: category }))}
                                 className={`px-3 py-1 rounded-full capitalize ${filters.category === category
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-gray-200 hover:bg-gray-300'
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-gray-200 hover:bg-gray-300'
                                     }`}>
                                 {category}
                             </button>
